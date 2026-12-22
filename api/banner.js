@@ -100,7 +100,7 @@ module.exports = async (req, res) => {
       `<tspan fill="#f43f5e">${escapeXml(dd)} ${escapeXml(mon)} </tspan>` +
       `<tspan fill="#38bdf8">${escapeXml(yyyy)} </tspan>` +
       `<tspan fill="#2dd4bf">• ${escapeXml(timeStr)} </tspan>` +
-      `<tspan fill="#facc15">_<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" /></tspan>`;
+      `<tspan fill="#facc15">_<animate attributeName="opacity" values="1;0" calcMode="discrete" dur="1s" repeatCount="indefinite" /></tspan>`;
 
     svg = svg.replaceAll(
       '<tspan fill="#f8fafc">SPIDEY.EXE // </tspan><tspan fill="#f43f5e">FRIENDLY </tspan><tspan fill="#38bdf8">NEIGHBORHOOD </tspan><tspan fill="#2dd4bf">DEBUGGER </tspan><tspan fill="#facc15">_</tspan>',

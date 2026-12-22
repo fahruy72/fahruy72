@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/fahruy72/fahruy72/output/spidey-contribution.svg" alt="Spider-Man Contribution Sweep" width="100%" />
+  <img src="https://raw.githubusercontent.com/fahruy72/fahruy72/output/spidey-contribution.svg?v=2" alt="Spider-Man Contribution Sweep" width="100%" />
 </p>
 
 <p align="center">

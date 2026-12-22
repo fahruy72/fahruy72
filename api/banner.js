@@ -93,19 +93,22 @@ module.exports = async (req, res) => {
     svg = svg.replace(/HI 00072/g, `HI ${hiBase}`);
     svg = svg.replace(/HI 00172/g, `HI ${hiWin}`);
 
-    // 2. Replace bottom-left tagline with colorful Real-Time Status + Date + WIB Clock
+    // 2. Replace bottom-left tagline with colorful Real-Time Status + Date + WIB Clock + blinking cursor
     const [dd, mon, yyyy] = dateStr.split(" ");
     const liveLeftTspans =
       `<tspan fill="#f8fafc">${escapeXml(status)} // </tspan>` +
       `<tspan fill="#f43f5e">${escapeXml(dd)} ${escapeXml(mon)} </tspan>` +
       `<tspan fill="#38bdf8">${escapeXml(yyyy)} </tspan>` +
       `<tspan fill="#2dd4bf">• ${escapeXml(timeStr)} </tspan>` +
-      `<tspan fill="#facc15">_</tspan>`;
+      `<tspan fill="#facc15">_<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" /></tspan>`;
 
     svg = svg.replaceAll(
       '<tspan fill="#f8fafc">SPIDEY.EXE // </tspan><tspan fill="#f43f5e">FRIENDLY </tspan><tspan fill="#38bdf8">NEIGHBORHOOD </tspan><tspan fill="#2dd4bf">DEBUGGER </tspan><tspan fill="#facc15">_</tspan>',
       liveLeftTspans
     );
+
+    // 3. Replace bottom-right label with by_fahruy
+    svg = svg.replaceAll("16-BIT LAB // fahruy72", "by_fahruy");
 
     res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate, max-age=0");

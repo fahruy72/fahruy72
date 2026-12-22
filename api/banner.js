@@ -93,11 +93,18 @@ module.exports = async (req, res) => {
     svg = svg.replace(/HI 00072/g, `HI ${hiBase}`);
     svg = svg.replace(/HI 00172/g, `HI ${hiWin}`);
 
-    // 2. Replace bottom-right static label with Real-Time WIB Clock + Date + Auto-Status + Last Push
-    const liveRightText = escapeXml(`${status} // ${lastRepo} • ${dateStr} ${timeStr}`);
+    // 2. Replace bottom-left tagline with colorful Real-Time Status + Date + WIB Clock
+    const [dd, mon, yyyy] = dateStr.split(" ");
+    const liveLeftTspans =
+      `<tspan fill="#f8fafc">${escapeXml(status)} // </tspan>` +
+      `<tspan fill="#f43f5e">${escapeXml(dd)} ${escapeXml(mon)} </tspan>` +
+      `<tspan fill="#38bdf8">${escapeXml(yyyy)} </tspan>` +
+      `<tspan fill="#2dd4bf">• ${escapeXml(timeStr)} </tspan>` +
+      `<tspan fill="#facc15">_</tspan>`;
+
     svg = svg.replaceAll(
-      "16-BIT LAB // fahruy72",
-      liveRightText
+      '<tspan fill="#f8fafc">SPIDEY.EXE // </tspan><tspan fill="#f43f5e">FRIENDLY </tspan><tspan fill="#38bdf8">NEIGHBORHOOD </tspan><tspan fill="#2dd4bf">DEBUGGER </tspan><tspan fill="#facc15">_</tspan>',
+      liveLeftTspans
     );
 
     res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");

@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import sys
 import urllib.request
@@ -142,35 +143,46 @@ def main():
     for idx, (w_idx, d_idx, tx, ty) in enumerate(hop_targets):
         t0 = start_pct + idx * slot
         t_shoot = t0 + slot * 0.14    # shoots web fast!
-        t_mid = t0 + slot * 0.42      # fast mid-air parabolic peak
-        t_land = t0 + slot * 0.68     # snappy landing on green box!
+        t_land = t0 + slot * 0.70     # snappy landing on green box!
         t_rest = t0 + slot * 0.96     # brief crouch before next target
 
         sx = float(tx - 16)
         sy = float(ty - 24)
-        mid_sx = (prev_sx + sx) / 2.0
-        mid_sy = min(prev_sy, sy) - 28.0
+
+        # Sample 6 points along the exact parabolic arc so CSS linear + SMIL linear stay 100% pixel-locked!
+        arc_steps = 5
+        wx_vals = [f"{prev_sx + 24:.1f}"]
+        wy_vals = [f"{prev_sy + 14:.1f}"]
+        w_kts = ["0", f"{t_shoot / 100.0:.4f}"]
+        wx_vals.append(f"{prev_sx + 24:.1f}")
+        wy_vals.append(f"{prev_sy + 14:.1f}")
 
         spidey_kf.append(f"{t_shoot:.2f}% {{ transform: translate({prev_sx:.1f}px, {prev_sy:.1f}px); }}")
-        spidey_kf.append(f"{t_mid:.2f}% {{ transform: translate({mid_sx:.1f}px, {mid_sy:.1f}px); }}")
-        spidey_kf.append(f"{t_land:.2f}%, {t_rest:.2f}% {{ transform: translate({sx:.1f}px, {sy:.1f}px); }}")
+        for s in range(1, arc_steps + 1):
+            u = s / arc_steps
+            pct = t_shoot + (t_land - t_shoot) * u
+            cur_x = prev_sx + (sx - prev_sx) * u
+            cur_y = prev_sy + (sy - prev_sy) * u - 28.0 * math.sin(math.pi * u)
+            spidey_kf.append(f"{pct:.2f}% {{ transform: translate({cur_x:.1f}px, {cur_y:.1f}px); }}")
+            wx_vals.append(f"{cur_x + 24:.1f}")
+            wy_vals.append(f"{cur_y + 14:.1f}")
+            w_kts.append(f"{pct / 100.0:.4f}")
 
-        # Web line whose origin (x1, y1) FOLLOWS Spider-Man's wrist continuously from start -> mid -> land!
-        hx0, hy0 = prev_sx + 24, prev_sy + 14
-        hx_mid, hy_mid = mid_sx + 24, mid_sy + 14
-        hx1, hy1 = sx + 24, sy + 14
+        spidey_kf.append(f"{t_rest:.2f}% {{ transform: translate({sx:.1f}px, {sy:.1f}px); }}")
+        wx_vals.append(f"{sx + 24:.1f}")
+        wy_vals.append(f"{sy + 14:.1f}")
+        w_kts.append("1")
 
         kt_shoot = round(t_shoot / 100.0, 4)
-        kt_mid = round(t_mid / 100.0, 4)
         kt_land = round(t_land / 100.0, 4)
         kt_off = min(0.99, round((t_land + 0.3) / 100.0, 4))
 
         web_lines_svg.append(
             f'<g opacity="0">'
-            f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{kt_shoot};{min(kt_shoot+0.005, kt_mid):.4f};{kt_land};{kt_off};1" dur="{DUR}s" repeatCount="indefinite"/>'
-            f'<line x1="{hx0:.1f}" y1="{hy0:.1f}" x2="{tx}" y2="{ty}" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round">'
-            f'<animate attributeName="x1" values="{hx0:.1f};{hx0:.1f};{hx_mid:.1f};{hx1:.1f};{hx1:.1f}" keyTimes="0;{kt_shoot};{kt_mid};{kt_land};1" dur="{DUR}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y1" values="{hy0:.1f};{hy0:.1f};{hy_mid:.1f};{hy1:.1f};{hy1:.1f}" keyTimes="0;{kt_shoot};{kt_mid};{kt_land};1" dur="{DUR}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{kt_shoot};{min(kt_shoot+0.005, kt_land):.4f};{kt_land};{kt_off};1" dur="{DUR}s" repeatCount="indefinite"/>'
+            f'<line x1="{prev_sx + 24:.1f}" y1="{prev_sy + 14:.1f}" x2="{tx}" y2="{ty}" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round">'
+            f'<animate attributeName="x1" values="{";".join(wx_vals)}" keyTimes="{";".join(w_kts)}" dur="{DUR}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y1" values="{";".join(wy_vals)}" keyTimes="{";".join(w_kts)}" dur="{DUR}s" repeatCount="indefinite"/>'
             f'</line>'
             f'<circle cx="{tx}" cy="{ty}" r="4.5" fill="#38bdf8"/>'
             f'</g>'
@@ -219,7 +231,7 @@ def main():
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" width="900" height="150" role="img" aria-label="Spider-Man fast web-hop contribution sweep for {USERNAME}">
   <style>
     .spidey-hop {{
-      animation: spideyHop {DUR}s ease-out infinite;
+      animation: spideyHop {DUR}s linear infinite;
     }}
     @keyframes spideyHop {{
       {chr(10).join("      " + k for k in spidey_kf)}

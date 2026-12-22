@@ -95,7 +95,7 @@ module.exports = async (req, res) => {
 
     // 2. Replace bottom-right static label with Real-Time WIB Clock + Date + Auto-Status + Last Push
     const liveRightText = escapeXml(`${status} // ${lastRepo} • ${dateStr} ${timeStr}`);
-    svg = svg.replace(
+    svg = svg.replaceAll(
       "16-BIT LAB // fahruy72",
       liveRightText
     );

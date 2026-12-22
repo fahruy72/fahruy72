@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 72" width="900" height="72" role="img" aria-label="animated neon wave footer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 76" width="900" height="76" role="img" aria-label="Spider-Man animated wave footer">
   <defs>
-    <linearGradient id="fGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.35"/>
+    <linearGradient id="fBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#2563eb" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.75"/>
     </linearGradient>
-    <linearGradient id="fGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.25"/>
-      <stop offset="50%" stop-color="#00f5d4" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25"/>
+    <linearGradient id="fRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#be123c" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#ef4444" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0.8"/>
     </linearGradient>
   </defs>
 
-  <path fill="url(#fGrad2)">
-    <animate attributeName="d" dur="7s" repeatCount="indefinite"
+  <path fill="url(#fBlue)">
+    <animate attributeName="d" dur="6.5s" repeatCount="indefinite"
       values="
-        M0,34 C150,12 300,58 450,34 C600,10 750,56 900,34 L900,72 L0,72 Z;
-        M0,34 C150,58 300,10 450,34 C600,58 750,12 900,34 L900,72 L0,72 Z;
-        M0,34 C150,12 300,58 450,34 C600,10 750,56 900,34 L900,72 L0,72 Z
+        M0,32 C150,10 300,54 450,32 C600,10 750,54 900,32 L900,76 L0,76 Z;
+        M0,32 C150,54 300,10 450,32 C600,54 750,10 900,32 L900,76 L0,76 Z;
+        M0,32 C150,10 300,54 450,32 C600,10 750,54 900,32 L900,76 L0,76 Z
       "/>
   </path>
 
-  <path fill="url(#fGrad1)">
-    <animate attributeName="d" dur="5s" repeatCount="indefinite"
+  <path fill="url(#fRed)">
+    <animate attributeName="d" dur="4.8s" repeatCount="indefinite"
       values="
-        M0,44 C180,22 320,62 480,40 C640,18 760,58 900,40 L900,72 L0,72 Z;
-        M0,40 C180,60 320,20 480,44 C640,62 760,22 900,44 L900,72 L0,72 Z;
-        M0,44 C180,22 320,62 480,40 C640,18 760,58 900,40 L900,72 L0,72 Z
+        M0,44 C180,22 320,64 480,42 C640,20 760,60 900,42 L900,76 L0,76 Z;
+        M0,42 C180,62 320,20 480,44 C640,64 760,22 900,44 L900,76 L0,76 Z;
+        M0,44 C180,22 320,64 480,42 C640,20 760,60 900,42 L900,76 L0,76 Z
       "/>
   </path>
 
-  <text x="450" y="61" text-anchor="middle"
+  <text x="450" y="63" text-anchor="middle"
     font-family="'SFMono-Regular', Consolas, monospace"
-    font-size="11" letter-spacing="1.4" fill="#e2e8f0" opacity="0.8">
-    BUILT WITH SILICON, SOLDER &amp; CODE
+    font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#f8fafc">
+    WITH GREAT HARDWARE COMES GREAT FIRMWARE // fahruy72
   </text>
 </svg>

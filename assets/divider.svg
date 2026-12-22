@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 36" width="900" height="36" role="img" aria-label="animated oscilloscope divider">
+  <defs>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#00f5d4" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#818cf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wGlow" x="-20%" y="-80%" width="140%" height="260%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Subtle baseline -->
+  <line x1="0" y1="18" x2="900" y2="18" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
+
+  <!-- Static faint trace -->
+  <path d="M 0 18 H 200 L 212 18 L 220 7 L 228 29 L 236 12 L 244 21 L 252 18 H 430 L 438 18 L 446 4 L 456 32 L 466 10 L 474 22 L 482 18 H 660 L 668 18 L 676 9 L 684 27 L 692 13 L 700 18 H 900"
+        fill="none" stroke="#1e3a5f" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Animated oscilloscope pulse -->
+  <path d="M 0 18 H 200 L 212 18 L 220 7 L 228 29 L 236 12 L 244 21 L 252 18 H 430 L 438 18 L 446 4 L 456 32 L 466 10 L 474 22 L 482 18 H 660 L 668 18 L 676 9 L 684 27 L 692 13 L 700 18 H 900"
+        fill="none" stroke="url(#waveGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        stroke-dasharray="140 820" filter="url(#wGlow)">
+    <animate attributeName="stroke-dashoffset" from="960" to="0" dur="3.2s" repeatCount="indefinite"/>
+  </path>
+</svg>

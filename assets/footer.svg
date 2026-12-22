@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 72" width="900" height="72" role="img" aria-label="animated neon wave footer">
+  <defs>
+    <linearGradient id="fGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="fGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#00f5d4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <path fill="url(#fGrad2)">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite"
+      values="
+        M0,34 C150,12 300,58 450,34 C600,10 750,56 900,34 L900,72 L0,72 Z;
+        M0,34 C150,58 300,10 450,34 C600,58 750,12 900,34 L900,72 L0,72 Z;
+        M0,34 C150,12 300,58 450,34 C600,10 750,56 900,34 L900,72 L0,72 Z
+      "/>
+  </path>
+
+  <path fill="url(#fGrad1)">
+    <animate attributeName="d" dur="5s" repeatCount="indefinite"
+      values="
+        M0,44 C180,22 320,62 480,40 C640,18 760,58 900,40 L900,72 L0,72 Z;
+        M0,40 C180,60 320,20 480,44 C640,62 760,22 900,44 L900,72 L0,72 Z;
+        M0,44 C180,22 320,62 480,40 C640,18 760,58 900,40 L900,72 L0,72 Z
+      "/>
+  </path>
+
+  <text x="450" y="61" text-anchor="middle"
+    font-family="'SFMono-Regular', Consolas, monospace"
+    font-size="11" letter-spacing="1.4" fill="#e2e8f0" opacity="0.8">
+    BUILT WITH SILICON, SOLDER &amp; CODE
+  </text>
+</svg>

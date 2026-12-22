@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="fahruy72 animated PCB header">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="50%" stop-color="#0d1321"/>
+      <stop offset="100%" stop-color="#09101d"/>
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4">
+        <animate attributeName="stop-color" values="#00f5d4;#38bdf8;#818cf8;#00f5d4" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#38bdf8">
+        <animate attributeName="stop-color" values="#38bdf8;#818cf8;#00f5d4;#38bdf8" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#818cf8">
+        <animate attributeName="stop-color" values="#818cf8;#00f5d4;#38bdf8;#818cf8" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="traceCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00f5d4" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.5"/>
+    </linearGradient>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.45"/>
+      <circle cx="0" cy="0" r="0.9" fill="#334155" opacity="0.6"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="896" height="256" rx="16"/>
+    </clipPath>
+
+    <clipPath id="typeClip">
+      <rect x="190" y="152" height="28" width="0">
+        <animate attributeName="width" values="0;520;520;0" keyTimes="0;0.35;0.88;1" dur="7s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Background -->
+    <rect x="0" y="0" width="900" height="260" fill="url(#bg)"/>
+    <rect x="0" y="0" width="900" height="260" fill="url(#grid)"/>
+
+    <!-- Ambient glowing orbs -->
+    <circle cx="150" cy="130" r="110" fill="#00f5d4" opacity="0.06" filter="url(#softGlow)">
+      <animate attributeName="opacity" values="0.04;0.10;0.04" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="750" cy="130" r="120" fill="#818cf8" opacity="0.06" filter="url(#softGlow)">
+      <animate attributeName="opacity" values="0.05;0.11;0.05" dur="6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Static PCB Traces (Left) -->
+    <g stroke="#1e3a5f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+      <path d="M 0 46 H 96 L 124 74 H 204"/>
+      <path d="M 0 112 H 72 L 100 140 H 188"/>
+      <path d="M 0 198 H 108 L 136 170 H 212"/>
+      <path d="M 0 226 H 158 L 178 206 H 236"/>
+    </g>
+
+    <!-- Static PCB Traces (Right) -->
+    <g stroke="#1e3a5f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+      <path d="M 900 46 H 804 L 776 74 H 696"/>
+      <path d="M 900 112 H 828 L 800 140 H 712"/>
+      <path d="M 900 198 H 792 L 764 170 H 688"/>
+      <path d="M 900 226 H 742 L 722 206 H 664"/>
+    </g>
+
+    <!-- Animated Signal Pulses along Left Traces -->
+    <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+      <path d="M 0 46 H 96 L 124 74 H 204" stroke="#00f5d4" stroke-dasharray="48 260">
+        <animate attributeName="stroke-dashoffset" from="308" to="0" dur="2.8s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 0 112 H 72 L 100 140 H 188" stroke="#38bdf8" stroke-dasharray="38 240">
+        <animate attributeName="stroke-dashoffset" from="278" to="0" dur="2.2s" begin="0.5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 0 198 H 108 L 136 170 H 212" stroke="#10b981" stroke-dasharray="44 260">
+        <animate attributeName="stroke-dashoffset" from="304" to="0" dur="3.1s" begin="0.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 0 226 H 158 L 178 206 H 236" stroke="#818cf8" stroke-dasharray="40 270">
+        <animate attributeName="stroke-dashoffset" from="310" to="0" dur="3.6s" begin="1s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- Animated Signal Pulses along Right Traces -->
+    <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+      <path d="M 900 46 H 804 L 776 74 H 696" stroke="#818cf8" stroke-dasharray="48 260">
+        <animate attributeName="stroke-dashoffset" from="308" to="0" dur="2.9s" begin="0.3s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 900 112 H 828 L 800 140 H 712" stroke="#00f5d4" stroke-dasharray="38 240">
+        <animate attributeName="stroke-dashoffset" from="278" to="0" dur="2.3s" begin="0.9s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 900 198 H 792 L 764 170 H 688" stroke="#38bdf8" stroke-dasharray="44 260">
+        <animate attributeName="stroke-dashoffset" from="304" to="0" dur="3.2s" begin="0.1s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 900 226 H 742 L 722 206 H 664" stroke="#10b981" stroke-dasharray="40 270">
+        <animate attributeName="stroke-dashoffset" from="310" to="0" dur="3.5s" begin="1.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- PCB Via Pads (Left) -->
+    <g fill="#070b14" stroke-width="2">
+      <circle cx="204" cy="74" r="4.5" stroke="#00f5d4">
+        <animate attributeName="r" values="4;5.5;4" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="188" cy="140" r="4.5" stroke="#38bdf8">
+        <animate attributeName="r" values="4;5.5;4" dur="2.2s" begin="0.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="212" cy="170" r="4.5" stroke="#10b981">
+        <animate attributeName="r" values="4;5.5;4" dur="3.1s" begin="0.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="236" cy="206" r="4.5" stroke="#818cf8">
+        <animate attributeName="r" values="4;5.5;4" dur="3.6s" begin="1s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- PCB Via Pads (Right) -->
+    <g fill="#070b14" stroke-width="2">
+      <circle cx="696" cy="74" r="4.5" stroke="#818cf8">
+        <animate attributeName="r" values="4;5.5;4" dur="2.9s" begin="0.3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="712" cy="140" r="4.5" stroke="#00f5d4">
+        <animate attributeName="r" values="4;5.5;4" dur="2.3s" begin="0.9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="688" cy="170" r="4.5" stroke="#38bdf8">
+        <animate attributeName="r" values="4;5.5;4" dur="3.2s" begin="0.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="664" cy="206" r="4.5" stroke="#10b981">
+        <animate attributeName="r" values="4;5.5;4" dur="3.5s" begin="1.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Horizontal sweeping scanner line -->
+    <rect x="0" y="-4" width="900" height="3" fill="url(#traceCyan)" opacity="0.55">
+      <animate attributeName="y" values="-10;270" dur="5.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Status Pill -->
+    <g transform="translate(314, 30)">
+      <rect x="0" y="0" width="272" height="26" rx="13" fill="#0f172a" stroke="#1e3a5f" stroke-width="1"/>
+      <circle cx="18" cy="13" r="4" fill="#00f5d4" filter="url(#glow)">
+        <animate attributeName="opacity" values="1;0.25;1" dur="1.4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="32" y="17" font-family="'Segoe UI', 'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#94a3b8">
+        SYSTEM ONLINE // SILICON LAB
+      </text>
+    </g>
+
+    <!-- Main Title -->
+    <text x="450" y="128" text-anchor="middle"
+      font-family="'Segoe UI', 'SF Pro Display', -apple-system, sans-serif"
+      font-size="68" font-weight="800" letter-spacing="3"
+      fill="url(#titleGrad)" filter="url(#glow)">
+      fahruy72
+    </text>
+
+    <!-- Animated typing subtitle -->
+    <g clip-path="url(#typeClip)">
+      <text x="450" y="172" text-anchor="middle"
+        font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+        font-size="14" font-weight="500" fill="#cbd5e1" letter-spacing="0.4">
+        Hardware Diagnostic Tinkerer • Embedded &amp; AI Builder
+      </text>
+    </g>
+
+    <!-- Blinking cursor below/after tagline -->
+    <text x="450" y="206" text-anchor="middle"
+      font-family="'SFMono-Regular', Consolas, monospace"
+      font-size="12" fill="#64748b" letter-spacing="0.6">
+      Reviving dead silicon by day, building 3D PCB tools &amp; AI agents by night
+      <tspan fill="#00f5d4" font-weight="700">
+        _<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+      </tspan>
+    </text>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="2" y="2" width="896" height="256" rx="16" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+</svg>

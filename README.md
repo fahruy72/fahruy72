@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="fahruy72 Spider-Man unified hero banner" width="100%" />
+  <img src="./assets/spidey_hero.svg?v=2" alt="fahruy72 16-bit 5-act Spider-Man action banner" width="100%" />
 </p>
 
 # 🕷️ Hi there, I'm fahruy72

@@ -35,13 +35,15 @@
       18.01%, 100% { opacity: 1; }
     }
 
-    /* Comic HELLO! speech bubble during 0.0s..3.9s */
+    /* Comic HELLO! speech bubble appears at 3.0s..4.0s (12.0%..16.0%) */
     .hello-bubble {
+      opacity: 0;
       animation: helloPop 25s steps(1, end) infinite;
     }
     @keyframes helloPop {
-      0%, 15.6%   { opacity: 1; }
-      15.61%, 100% { opacity: 0; }
+      0%, 11.99%   { opacity: 0; }
+      12.0%, 16.0% { opacity: 1; }
+      16.01%, 100% { opacity: 0; }
     }
 
     /* Expanding Web-Splat Transition (4.0s..5.0s, strictly clipped ABOVE bottom status bar y=252) */

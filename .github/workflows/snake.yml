@@ -1,4 +1,4 @@
-name: Generate Contribution Snake
+name: Generate Spider-Man Contribution Grid
 
 on:
   schedule:
@@ -16,12 +16,17 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Generate GitHub Contribution Snake (Dark Spider-Verse Theme)
-        uses: Platane/snk@v3
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#f43f5e&color_dots=#161b22,#1e3a8a,#2563eb,#38bdf8,#2dd4bf
+          python-version: "3.11"
+
+      - name: Generate Spider-Man Contribution Sweep SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+        run: python .github/scripts/gen_spidey_contrib.py dist/spidey-contribution.svg
 
       - name: Push SVG to output branch
         uses: crazy-max/ghaction-github-pages@v4

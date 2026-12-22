@@ -205,15 +205,26 @@
   <rect x="2" y="2" width="896" height="296" rx="16" fill="none" stroke="url(#s1_frameGrad)" stroke-width="2"/>
     </g>
 
-    <!-- HELLO! Speech Bubble (no waving hand, visible 0s..3.9s) -->
+    <!-- HELLO! Speech Bubble swinging in exact sync with Spider-Man (2.3s..4.0s) -->
     <g class="hello-bubble">
-      <rect x="526" y="136" width="132" height="46" rx="10" fill="#05070b" stroke="#f8fafc" stroke-width="2.5" />
-      <polygon points="526,162 508,176 534,174" fill="#05070b" stroke="#f8fafc" stroke-width="2" />
-      <text x="592" y="167" text-anchor="middle"
-        font-family="ui-monospace, Menlo, Consolas, monospace"
-        font-size="24" font-weight="900" letter-spacing="2" fill="#fde047">
-        HELLO!
-      </text>
+      <g>
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          values="-11 450 0; 11 450 0; -11 450 0"
+          dur="3.6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0;0.5;1"
+          keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
+        <rect x="526" y="136" width="132" height="46" rx="10" fill="#05070b" stroke="#f8fafc" stroke-width="2.5" />
+        <polygon points="526,162 508,176 534,174" fill="#05070b" stroke="#f8fafc" stroke-width="2" />
+        <text x="592" y="167" text-anchor="middle"
+          font-family="ui-monospace, Menlo, Consolas, monospace"
+          font-size="24" font-weight="900" letter-spacing="2" fill="#fde047">
+          HELLO!
+        </text>
+      </g>
     </g>
 
     <!-- SCENE 2: spidey_hero.svg scaled exactly to 900x300 (300/280 = 1.071429) -->

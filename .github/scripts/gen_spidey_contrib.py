@@ -98,7 +98,7 @@ def main():
     gap = 3
     step = cell + gap  # 15px
     gx0 = 52
-    gy0 = 44
+    gy0 = 32
     num_weeks = max(len(weeks), 1)
 
     # Collect ALL individual active green days so even a few active weeks give plenty of snappy hops!
@@ -131,14 +131,14 @@ def main():
     slot = (end_pct - start_pct) / n_hops
 
     spidey_kf = [
-        f"0%, {start_pct:.2f}% {{ transform: translate(16px, 112px); }}"
+        f"0%, {start_pct:.2f}% {{ transform: translate(16px, 100px); }}"
     ]
     web_lines_svg = []
     spark_svg = []
     week_hit_pct = {}
 
     # Spider-Man wrist is roughly at (sx + 24, sy + 14)
-    prev_sx, prev_sy = 16.0, 112.0
+    prev_sx, prev_sy = 16.0, 100.0
     for idx, (w_idx, d_idx, tx, ty) in enumerate(hop_targets):
         t0 = start_pct + idx * slot
         t_shoot = t0 + slot * 0.14    # shoots web fast!
@@ -189,7 +189,7 @@ def main():
         week_hit_pct[w_idx] = t_land
         prev_sx, prev_sy = sx, sy
 
-    spidey_kf.append("95%, 100% { transform: translate(16px, 112px); }")
+    spidey_kf.append("95%, 100% { transform: translate(16px, 100px); }")
 
     cells_svg = []
     col_keyframes = []
@@ -216,27 +216,8 @@ def main():
 
     spidey_art = build_spidey_svg(px_size=2)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" width="900" height="180" role="img" aria-label="Spider-Man fast web-hop contribution sweep for {USERNAME}">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050811"/>
-      <stop offset="100%" stop-color="#0d1326"/>
-    </linearGradient>
-    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f43f5e"/>
-      <stop offset="50%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <clipPath id="cardClip">
-      <rect x="2" y="2" width="896" height="176" rx="14"/>
-    </clipPath>
-  </defs>
-
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" width="900" height="150" role="img" aria-label="Spider-Man fast web-hop contribution sweep for {USERNAME}">
   <style>
-    .mono {{ font-family: ui-monospace, Menlo, Consolas, monospace; }}
-    .tw1 {{ animation: tw 2.4s ease-in-out infinite; }}
-    .tw2 {{ animation: tw 3.2s ease-in-out -1.1s infinite; }}
-    @keyframes tw {{ 0%, 100% {{ opacity: 0.9; }} 50% {{ opacity: 0.2; }} }}
     .spidey-hop {{
       animation: spideyHop {DUR}s ease-out infinite;
     }}
@@ -254,32 +235,7 @@ def main():
     {"".join(col_keyframes)}
   </style>
 
-  <g clip-path="url(#cardClip)" shape-rendering="crispEdges">
-    <rect x="0" y="0" width="900" height="180" fill="url(#bgGrad)"/>
-
-    <!-- Cyberpunk Elements from gemini-svg (6): Stars & Corner Spiderwebs -->
-    <g>
-      <rect class="tw1" x="140" y="18" width="3" height="3" fill="#38bdf8"/>
-      <rect class="tw2" x="280" y="26" width="2" height="2" fill="#f43f5e"/>
-      <rect class="tw1" x="450" y="14" width="3" height="3" fill="#fde047"/>
-      <rect class="tw2" x="620" y="24" width="3" height="3" fill="#2dd4bf"/>
-      <rect class="tw1" x="760" y="16" width="2" height="2" fill="#f8fafc"/>
-    </g>
-    <g stroke="#64748b" stroke-width="1" fill="none" opacity="0.32">
-      <line x1="0" y1="0" x2="72" y2="18"/><line x1="0" y1="0" x2="54" y2="48"/><line x1="0" y1="0" x2="22" y2="68"/>
-      <path d="M 32,8 Q 25,22 10,32"/>
-      <line x1="900" y1="0" x2="828" y2="18"/><line x1="900" y1="0" x2="846" y2="48"/><line x1="900" y1="0" x2="878" y2="68"/>
-      <path d="M 868,8 Q 875,22 890,32"/>
-    </g>
-
-    <text class="mono" x="52" y="25" font-size="11" font-weight="700" letter-spacing="1.2">
-      <tspan fill="#f43f5e">SPIDEY WEB-HOP // </tspan>
-      <tspan fill="#39d353">{total} CONTRIBUTIONS</tspan>
-    </text>
-    <text class="mono" x="844" y="25" text-anchor="end" font-size="11" font-weight="700" letter-spacing="1.2" fill="#38bdf8">
-      TARGET: {USERNAME}
-    </text>
-
+  <g shape-rendering="crispEdges">
     <!-- Contribution Grid -->
     <g>
       {"".join(cells_svg)}
@@ -304,8 +260,6 @@ def main():
       {spidey_art}
     </g>
   </g>
-
-  <rect x="1" y="1" width="898" height="178" rx="15" fill="none" stroke="url(#frameGrad)" stroke-width="2"/>
 </svg>
 '''
 

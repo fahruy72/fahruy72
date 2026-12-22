@@ -101,102 +101,106 @@ def main():
     gy0 = 44
     num_weeks = max(len(weeks), 1)
 
-    # Find all active green cells per week (pick highest-count day per active week)
-    active_targets = []
+    # Collect ALL individual active green days so even a few active weeks give plenty of snappy hops!
+    all_green_days = []
     for w_idx, week in enumerate(weeks):
-        best_day = None
-        best_cnt = 0
         for d_idx, day in enumerate(week["contributionDays"]):
-            if day["contributionCount"] > best_cnt:
-                best_cnt = day["contributionCount"]
-                best_day = d_idx
-        if best_day is not None:
-            tx = gx0 + w_idx * step + cell // 2
-            ty = gy0 + best_day * step + cell // 2
-            active_targets.append((w_idx, best_day, tx, ty))
+            if day["contributionCount"] > 0:
+                tx = gx0 + w_idx * step + cell // 2
+                ty = gy0 + d_idx * step + cell // 2
+                all_green_days.append((w_idx, d_idx, tx, ty))
 
-    # Pick up to 8 evenly spaced green box hops so the 20s animation feels snappy & clear
-    if len(active_targets) > 8:
-        indices = [round(i * (len(active_targets) - 1) / 7) for i in range(8)]
-        hop_targets = [active_targets[i] for i in indices]
-    elif len(active_targets) >= 2:
-        hop_targets = active_targets
+    if len(all_green_days) >= 6:
+        indices = [round(i * (len(all_green_days) - 1) / 5) for i in range(6)]
+        hop_targets = [all_green_days[i] for i in indices]
+    elif len(all_green_days) >= 2:
+        hop_targets = all_green_days
     else:
-        hop_targets = [(10, 3, gx0 + 10 * step + 6, gy0 + 3 * step + 6),
-                       (30, 2, gx0 + 30 * step + 6, gy0 + 2 * step + 6),
-                       (48, 4, gx0 + 48 * step + 6, gy0 + 4 * step + 6)]
+        hop_targets = [
+            (8, 3, gx0 + 8 * step + 6, gy0 + 3 * step + 6),
+            (20, 2, gx0 + 20 * step + 6, gy0 + 2 * step + 6),
+            (32, 4, gx0 + 32 * step + 6, gy0 + 4 * step + 6),
+            (46, 2, gx0 + 46 * step + 6, gy0 + 2 * step + 6),
+        ]
 
-    # Build keyframe timeline (20s loop):
-    # 0%..8%   : Spider-Man pauses/crouches still at start (26, 120)
-    # 8%..88%  : Shoots web to next green box -> leaps in arc -> lands on green box -> pauses briefly!
-    # 88%..100%: Holds then resets cleanly
+    # FAST 8-second master cycle!
+    DUR = 8.0
+    start_pct = 10.0   # 0.0s..0.8s: brief crouch/pause + Spider-Sense
+    end_pct = 90.0
     n_hops = len(hop_targets)
-    start_pct = 8.0
-    end_pct = 86.0
     slot = (end_pct - start_pct) / n_hops
 
     spidey_kf = [
-        f"0%, {start_pct:.2f}% {{ transform: translate(14px, 110px); opacity: 1; }}"
+        f"0%, {start_pct:.2f}% {{ transform: translate(16px, 112px); }}"
     ]
     web_lines_svg = []
-    web_css = []
+    spark_svg = []
     week_hit_pct = {}
 
-    prev_x, prev_y = 30, 126  # Spider-Man hand start pos (14+16, 110+16)
+    # Spider-Man wrist is roughly at (sx + 24, sy + 14)
+    prev_sx, prev_sy = 16.0, 112.0
     for idx, (w_idx, d_idx, tx, ty) in enumerate(hop_targets):
         t0 = start_pct + idx * slot
-        t_shoot = t0 + slot * 0.16     # shoots web to target (tx, ty)
-        t_mid = t0 + slot * 0.50       # mid-air jump peak
-        t_land = t0 + slot * 0.80      # lands right on top of green box!
-        t_rest = t0 + slot * 0.96      # brief crouch before next shot
+        t_shoot = t0 + slot * 0.14    # shoots web fast!
+        t_mid = t0 + slot * 0.42      # fast mid-air parabolic peak
+        t_land = t0 + slot * 0.68     # snappy landing on green box!
+        t_rest = t0 + slot * 0.96     # brief crouch before next target
 
-        # Spider-Man top-left so his boots land right on top of cell (tx - 16, ty - 24)
-        sx = tx - 16
-        sy = ty - 24
-        mid_x = (prev_x - 16 + sx) / 2
-        mid_y = min(prev_y - 24, sy) - 28  # high parabolic leap!
+        sx = float(tx - 16)
+        sy = float(ty - 24)
+        mid_sx = (prev_sx + sx) / 2.0
+        mid_sy = min(prev_sy, sy) - 28.0
 
-        spidey_kf.append(
-            f"{t_shoot:.2f}% {{ transform: translate({prev_x - 16:.1f}px, {prev_y - 24:.1f}px); }}"
-        )
-        spidey_kf.append(
-            f"{t_mid:.2f}% {{ transform: translate({mid_x:.1f}px, {mid_y:.1f}px); }}"
-        )
-        spidey_kf.append(
-            f"{t_land:.2f}%, {t_rest:.2f}% {{ transform: translate({sx:.1f}px, {sy:.1f}px); }}"
-        )
+        spidey_kf.append(f"{t_shoot:.2f}% {{ transform: translate({prev_sx:.1f}px, {prev_sy:.1f}px); }}")
+        spidey_kf.append(f"{t_mid:.2f}% {{ transform: translate({mid_sx:.1f}px, {mid_sy:.1f}px); }}")
+        spidey_kf.append(f"{t_land:.2f}%, {t_rest:.2f}% {{ transform: translate({sx:.1f}px, {sy:.1f}px); }}")
 
-        # Web beam from previous hand (prev_x, prev_y) to next green target (tx, ty)
-        hx = prev_x
-        hy = prev_y - 8
+        # Web line whose origin (x1, y1) FOLLOWS Spider-Man's wrist continuously from start -> mid -> land!
+        hx0, hy0 = prev_sx + 24, prev_sy + 14
+        hx_mid, hy_mid = mid_sx + 24, mid_sy + 14
+        hx1, hy1 = sx + 24, sy + 14
+
+        kt_shoot = round(t_shoot / 100.0, 4)
+        kt_mid = round(t_mid / 100.0, 4)
+        kt_land = round(t_land / 100.0, 4)
+        kt_off = min(0.99, round((t_land + 0.3) / 100.0, 4))
+
         web_lines_svg.append(
-            f'<g class="wb_{idx}" opacity="0">'
-            f'<line x1="{hx:.1f}" y1="{hy:.1f}" x2="{tx}" y2="{ty}" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>'
-            f'<circle cx="{tx}" cy="{ty}" r="4" fill="#38bdf8"/>'
+            f'<g opacity="0">'
+            f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{kt_shoot};{min(kt_shoot+0.005, kt_mid):.4f};{kt_land};{kt_off};1" dur="{DUR}s" repeatCount="indefinite"/>'
+            f'<line x1="{hx0:.1f}" y1="{hy0:.1f}" x2="{tx}" y2="{ty}" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round">'
+            f'<animate attributeName="x1" values="{hx0:.1f};{hx0:.1f};{hx_mid:.1f};{hx1:.1f};{hx1:.1f}" keyTimes="0;{kt_shoot};{kt_mid};{kt_land};1" dur="{DUR}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y1" values="{hy0:.1f};{hy0:.1f};{hy_mid:.1f};{hy1:.1f};{hy1:.1f}" keyTimes="0;{kt_shoot};{kt_mid};{kt_land};1" dur="{DUR}s" repeatCount="indefinite"/>'
+            f'</line>'
+            f'<circle cx="{tx}" cy="{ty}" r="4.5" fill="#38bdf8"/>'
             f'</g>'
         )
-        web_css.append(
-            f".wb_{idx}{{animation:wba_{idx} 20s steps(1,end) infinite;}}"
-            f"@keyframes wba_{idx}{{0%,{t0:.2f}%{{opacity:0;}} {t0+0.1:.2f}%,{t_land:.2f}%{{opacity:1;}} {t_land+0.1:.2f}%,100%{{opacity:0;}}}}"
+
+        # Impact electric sparks right when Spider-Man lands on the green box!
+        spark_svg.append(
+            f'<g opacity="0">'
+            f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;{kt_land};{min(kt_land+0.02, 0.98):.4f};{min(kt_land+0.07, 0.99):.4f};1" dur="{DUR}s" repeatCount="indefinite"/>'
+            f'<rect x="{tx-10}" y="{ty-6}" width="4" height="4" fill="#38bdf8"/>'
+            f'<rect x="{tx+7}" y="{ty-6}" width="4" height="4" fill="#fde047"/>'
+            f'<rect x="{tx-2}" y="{ty-12}" width="4" height="4" fill="#f43f5e"/>'
+            f'</g>'
         )
 
         week_hit_pct[w_idx] = t_land
-        prev_x, prev_y = tx, ty
+        prev_sx, prev_sy = sx, sy
 
-    spidey_kf.append("94%, 100% { transform: translate(14px, 110px); opacity: 1; }")
+    spidey_kf.append("95%, 100% { transform: translate(16px, 112px); }")
 
-    # Map every active week's fade time smoothly between hops
     cells_svg = []
     col_keyframes = []
     for w_idx, week in enumerate(weeks):
         x = gx0 + w_idx * step
-        # Find nearest hop timing for this column
         hit = round(start_pct + (w_idx / max(num_weeks - 1, 1)) * (end_pct - start_pct), 2)
         if w_idx in week_hit_pct:
             hit = round(week_hit_pct[w_idx], 2)
         col_keyframes.append(
-            f".c_w{w_idx}{{animation:eat_{w_idx} 20s steps(1,end) infinite;}}"
-            f"@keyframes eat_{w_idx}{{0%,{hit:.2f}%{{opacity:1;}} {hit+0.01:.2f}%,94%{{opacity:0.16;}} 94.01%,100%{{opacity:1;}}}}"
+            f".c_w{w_idx}{{animation:eat_{w_idx} {DUR}s steps(1,end) infinite;}}"
+            f"@keyframes eat_{w_idx}{{0%,{hit:.2f}%{{opacity:1;}} {hit+0.01:.2f}%,95%{{opacity:0.18;}} 95.01%,100%{{opacity:1;}}}}"
         )
         for d_idx, day in enumerate(week["contributionDays"]):
             y = gy0 + d_idx * step
@@ -212,7 +216,7 @@ def main():
 
     spidey_art = build_spidey_svg(px_size=2)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" width="900" height="180" role="img" aria-label="Spider-Man leaping green contributions for {USERNAME}">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" width="900" height="180" role="img" aria-label="Spider-Man fast web-hop contribution sweep for {USERNAME}">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050811"/>
@@ -230,18 +234,43 @@ def main():
 
   <style>
     .mono {{ font-family: ui-monospace, Menlo, Consolas, monospace; }}
+    .tw1 {{ animation: tw 2.4s ease-in-out infinite; }}
+    .tw2 {{ animation: tw 3.2s ease-in-out -1.1s infinite; }}
+    @keyframes tw {{ 0%, 100% {{ opacity: 0.9; }} 50% {{ opacity: 0.2; }} }}
     .spidey-hop {{
-      animation: spideyHop 20s ease-in-out infinite;
+      animation: spideyHop {DUR}s ease-out infinite;
     }}
     @keyframes spideyHop {{
       {chr(10).join("      " + k for k in spidey_kf)}
     }}
-    {"".join(web_css)}
+    .sense-flash {{
+      animation: senseFl {DUR}s steps(1, end) infinite;
+    }}
+    @keyframes senseFl {{
+      0%, 3% {{ opacity: 0; }}
+      3.5%, 6.5%, 9.0% {{ opacity: 1; }}
+      5.0%, 7.8%, 10.2%, 100% {{ opacity: 0; }}
+    }}
     {"".join(col_keyframes)}
   </style>
 
   <g clip-path="url(#cardClip)" shape-rendering="crispEdges">
     <rect x="0" y="0" width="900" height="180" fill="url(#bgGrad)"/>
+
+    <!-- Cyberpunk Elements from gemini-svg (6): Stars & Corner Spiderwebs -->
+    <g>
+      <rect class="tw1" x="140" y="18" width="3" height="3" fill="#38bdf8"/>
+      <rect class="tw2" x="280" y="26" width="2" height="2" fill="#f43f5e"/>
+      <rect class="tw1" x="450" y="14" width="3" height="3" fill="#fde047"/>
+      <rect class="tw2" x="620" y="24" width="3" height="3" fill="#2dd4bf"/>
+      <rect class="tw1" x="760" y="16" width="2" height="2" fill="#f8fafc"/>
+    </g>
+    <g stroke="#64748b" stroke-width="1" fill="none" opacity="0.32">
+      <line x1="0" y1="0" x2="72" y2="18"/><line x1="0" y1="0" x2="54" y2="48"/><line x1="0" y1="0" x2="22" y2="68"/>
+      <path d="M 32,8 Q 25,22 10,32"/>
+      <line x1="900" y1="0" x2="828" y2="18"/><line x1="900" y1="0" x2="846" y2="48"/><line x1="900" y1="0" x2="878" y2="68"/>
+      <path d="M 868,8 Q 875,22 890,32"/>
+    </g>
 
     <text class="mono" x="52" y="25" font-size="11" font-weight="700" letter-spacing="1.2">
       <tspan fill="#f43f5e">SPIDEY WEB-HOP // </tspan>
@@ -256,13 +285,22 @@ def main():
       {"".join(cells_svg)}
     </g>
 
-    <!-- Targeted Web Strands to Next Green Box -->
+    <!-- Dynamic Web Strands following Spider-Man's wrist to each green box -->
     <g>
       {"".join(web_lines_svg)}
     </g>
 
-    <!-- 16-Bit Spider-Man Pausing & Leaping Box-to-Box -->
+    <!-- Landing Sparks -->
+    <g>
+      {"".join(spark_svg)}
+    </g>
+
+    <!-- 16-Bit Spider-Man + Spider-Sense -->
     <g class="spidey-hop">
+      <g class="sense-flash" opacity="0" stroke="#fde047" stroke-width="1.8" fill="none">
+        <polyline points="2,-4 -3,-8 2,-12"/>
+        <polyline points="30,-4 35,-8 30,-12"/>
+      </g>
       {spidey_art}
     </g>
   </g>
@@ -275,7 +313,7 @@ def main():
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         f.write(svg)
     ET.parse(OUT_PATH)
-    print(f"Generated & XML-validated {OUT_PATH} ({len(hop_targets)} web-hop targets, {total} commits)")
+    print(f"Generated & XML-validated {OUT_PATH} ({len(hop_targets)} fast web-hops in {DUR}s, {total} commits)")
 
 if __name__ == "__main__":
     main()

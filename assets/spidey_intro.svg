@@ -1627,5 +1627,21 @@
         </text>
       </g>
     </g>
+
+    <!-- SINGLE PERMANENT BOTTOM STATUS BAR (never moves or stretches across transitions!) -->
+    <rect x="0" y="252" width="900" height="48" fill="#070b13" />
+    <line x1="0" y1="252" x2="900" y2="252" stroke="#f43f5e" stroke-width="1.8" />
+    <rect x="24" y="271" width="10" height="10" rx="1" fill="#fb7185" />
+    <text x="44" y="281" font-family="ui-monospace, Menlo, Consolas, monospace"
+      font-size="13" font-weight="700" letter-spacing="1">
+      <tspan fill="#f8fafc">SPIDEY.EXE // </tspan><tspan fill="#f43f5e">FRIENDLY </tspan><tspan fill="#38bdf8">NEIGHBORHOOD </tspan><tspan fill="#2dd4bf">DEBUGGER </tspan><tspan fill="#facc15">_</tspan>
+    </text>
+    <text x="874" y="281" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace"
+      font-size="12" font-weight="600" letter-spacing="0.8" fill="#94a3b8">
+      16-BIT LAB // fahruy72
+    </text>
   </g>
+
+  <!-- SINGLE PERMANENT OUTER BORDER (never changes across transitions!) -->
+  <rect x="1" y="1" width="898" height="298" rx="16" ry="16" fill="none" stroke="url(#s2_borderGrad)" stroke-width="2" />
 </svg>

@@ -2,6 +2,10 @@
   <img src="./assets/header.svg" alt="fahruy72 animated PCB header" width="100%" />
 </p>
 
+<p align="center">
+  <img src="./assets/spiderman_pixel.svg" alt="fahruy72 animated pixel-art Spider-Man" width="100%" />
+</p>
+
 # Hi there, I'm fahruy72 👋
 
 ```go
